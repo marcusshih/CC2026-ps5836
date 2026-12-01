@@ -48,7 +48,7 @@ async function setup() {
 
   createCanvas(windowWidth, windowHeight);
 
-  textFont("Arial");
+  textFont("Science Gothic");
   textAlign(CENTER, CENTER);
   imageMode(CENTER);
 
