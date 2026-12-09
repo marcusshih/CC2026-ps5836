@@ -1,8 +1,3 @@
-//beta version with preset trips
-// keep beta separate from final version
-
-// settings
-
 const transitURL = "https://api.transitous.org/api/v6/plan";
 const stationURL = "https://data.ny.gov/resource/39hk-dx4f.json?$limit=2000";
 let stations = null;
@@ -59,12 +54,10 @@ let elapsed = 0;
 let totalDuration = 0;
 let playing = false;
 let routeMessage = "";
-//leave space for sidebar
+
 const mapPadding = { top: 40, bottom: 40, left: 320, right: 40 };
 let cameraOverviewUntil = 0;
 let cameraBarrierUntil = 0;
-
-// init map
 
 function setup() {
   initializePreQuiz();
