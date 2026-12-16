@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Final Project!</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&display=swap"
+    />
+    <script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.3/lib/p5.min.js"></script>
+  </head>
+  <body>
+    <div
+      id="preQuizOverlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="preQuizQuestion"
+    >
+      <div id="preQuizCard">
+        <p id="preQuizStatus" role="status">Loading map…</p>
+        <p id="preQuizProgress">Question 1 of 3</p>
+        <h2 id="preQuizQuestion">
+          When you hear "This is an accessible station," does it mean both
+          directions have elevators?
+        </h2>
+        <div id="preQuizChoices">
+          <button id="preQuizYes">Yes</button>
+          <button id="preQuizNo">No</button>
+        </div>
+        <div id="preQuizFeedback" role="status" hidden>
+          <p id="preQuizAnswer"></p>
+          <p id="preQuizExplanation"></p>
+        </div>
+        <button id="preQuizNext" hidden>Next</button>
+        <button id="preQuizSkip">Skip to Map</button>
+      </div>
+    </div>
+    <div id="map" aria-label="Map of the two estimated journeys"></div>
+    <aside id="ui" aria-label="Journey controls and information">
+      <header>
+        <h1>What if all subway elevators went down?</h1>
+        <label for="from">From</label>
+        <select id="from" disabled>
+          <option value="0" selected>370 Jay St</option>
+          <option value="1">Marcy Ave</option>
+          <option value="2">NYU Tandon</option>
+          <option value="3">Times Square</option>
+        </select>
+        <label for="to">To</label>
+        <select id="to" disabled>
+          <option value="0">370 Jay St</option>
+          <option value="1">Marcy Ave</option>
+          <option value="2">NYU Tandon</option>
+          <option value="3" selected>Times Square</option>
+          <option value="4">Empire State Building</option>
+          <option value="5">Central Park</option>
+          <option value="6">Brooklyn Bridge</option>
+        </select>
+        <button id="go" disabled>GO</button>
+      </header>
+      <div id="times" role="region" aria-label="Journey time comparison">
+        <section>
+          <h2>Standard Journey</h2>
+          <div
+            id="standardTime"
+            class="journey-time"
+            aria-label="Standard elapsed time"
+          >
+            00:00
+          </div>
+          <div id="standardTotal">Choose a journey</div>
+        </section>
+        <section class="step-free">
+          <h2>Elevator-dependent Journey</h2>
+          <div
+            id="accessibleTime"
+            class="journey-time"
+            aria-label="Elevator-dependent elapsed time"
+          >
+            00:00
+          </div>
+          <div id="accessibleTotal">—</div>
+        </section>
+        <section>
+          <h2>Additional travel time</h2>
+          <div id="gap">—</div>
+        </section>
+      </div>
+      <div id="notice" role="status" hidden>
+        <strong id="noticeTitle">Subway access unavailable</strong>
+        <div id="noticeStation"></div>
+      </div>
+      <div id="status" role="status">Loading map…</div>
+      <footer>
+        <div>
+          <button id="replay" disabled>Replay</button>
+          <button id="pause" disabled>Pause</button>
+        </div>
+        <div>
+          <span id="progressLabel"></span>
+          <progress
+            id="progress"
+            max="1"
+            value="0"
+            aria-label="Journey progress"
+          ></progress>
+          <span id="playbackSpeed"></span>
+        </div>
+        <p>
+          <a
+            href="https://transitous.org/sources/"
+            target="_blank"
+            rel="noopener"
+            >Transitous</a
+          >
+          · <a href="mailto:ps5836@nyu.edu">Contact</a>
+        </p>
+        <p id="disclaimer">
+          Hypothetical simulation using current transit data. Not a verified
+          wheelchair route.
+        </p>
+      </footer>
+    </aside>
+    <script src="https://cdn.jsdelivr.net/npm/@mapbox/polyline@1.2.1/src/polyline.js"></script>
+    <script src="sketch.js"></script>
+  </body>
+</html>
